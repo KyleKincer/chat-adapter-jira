@@ -172,19 +172,20 @@ export class JiraClient {
 			fields?: string[];
 		},
 	): Promise<JiraSearchResult> {
-		return this.request("POST", "/search", {
-			jql,
-			startAt: options?.startAt ?? 0,
-			maxResults: options?.maxResults ?? 50,
-			fields: options?.fields ?? [
-				"summary",
-				"status",
-				"issuetype",
-				"assignee",
-				"created",
-				"updated",
-			],
-		});
+		const fields = options?.fields ?? [
+			"summary",
+			"status",
+			"issuetype",
+			"assignee",
+			"created",
+			"updated",
+		];
+		const startAt = options?.startAt ?? 0;
+		const maxResults = options?.maxResults ?? 50;
+		return this.request(
+			"GET",
+			`/search/jql?jql=${encodeURIComponent(jql)}&startAt=${startAt}&maxResults=${maxResults}&fields=${fields.join(",")}`,
+		);
 	}
 
 	// --- Projects ---
